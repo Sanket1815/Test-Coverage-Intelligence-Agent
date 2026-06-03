@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  testguard:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file: .env
+    environment:
+      - APP_ENV=development
+    volumes:
+      - .:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+    depends_on:
+      - gitlab-mcp
+      - elastic-mcp
+
+  gitlab-mcp:
+    image: gitlab/mcp-server:latest
+    environment:
+      - GITLAB_URL=${GITLAB_URL}
+      - GITLAB_TOKEN=${GITLAB_TOKEN}
+    ports:
+      - "3000:3000"
+
+  elastic-mcp:
+    image: elastic/mcp-server-elasticsearch:latest
+    environment:
+      - ES_URL=${ELASTICSEARCH_URL}
+      - ES_API_KEY=${ELASTICSEARCH_API_KEY}
+    ports:
+      - "3001:3001"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8080
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules

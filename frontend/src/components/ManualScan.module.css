@@ -1,0 +1,31 @@
+.root { display: flex; flex-direction: column; gap: 1.25rem; }
+.heading { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.muted { color: #64748b; margin: 0; }
+.form { display: flex; gap: 0.75rem; }
+
+.input {
+  flex: 1;
+  max-width: 320px;
+  background: #1a1d2e;
+  border: 1px solid #2d3148;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+.input:focus { outline: none; border-color: #60a5fa; }
+
+.btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover:not(:disabled) { background: #1d4ed8; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.error { color: #f87171; font-size: 0.875rem; }

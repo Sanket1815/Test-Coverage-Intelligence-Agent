@@ -1,0 +1,13 @@
+.pre {
+  background: #0d1117;
+  border: 1px solid #2d3148;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  color: #a5f3fc;
+  max-height: 500px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
